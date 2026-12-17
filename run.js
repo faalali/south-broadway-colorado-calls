@@ -2,11 +2,12 @@ const {search,listing,day}=require('./creative')
 const {scan}=require('./municipal')
 const fs=require('node:fs')
 const extra=[
- {id:'parachute-3260174',title:'Downtown mural at 120 W. 1st Street',provider:'Parachute Renewal Partnership',city:'Parachute',type:'RFP',amount:'See town RFP',url:'https://www.parachute.gov/article/3260174',cutoff:'2027-01-20T19:00:00Z',details:'Experienced muralists. Proposals due at noon Mountain time.',marker:/Proposal Deadline:\s*January 20, 2027/i},
- {id:'rise-2027',title:'RISE 2027 group exhibition',provider:'40 West Arts and The Blue Bench',city:'Lakewood',type:'Exhibition',amount:'Artists retain sales',url:'https://40westarts.org/special-calls-for-art/2026/call-for-artists-rise',cutoff:'2027-02-16T06:59:59Z',details:'General submissions. Featured artist applications close January 17.',marker:/February 15, 2027/i},
- {id:'nine-dot-arts',title:'Artist roster',provider:'NINE dot ARTS',city:'Denver',type:'Artist roster',amount:'Rolling intake',url:'https://ninedotarts.com/for-artists/',cutoff:'',details:'Submit available work for consideration through Artlogic Connect.',marker:/Artlogic/i}
+ {id:'parachute-3260174',title:'Downtown mural at 120 W. 1st Street',provider:'Parachute Renewal Partnership',city:'Parachute',type:'RFP',amount:'$10,000 anticipated',url:'https://www.parachute.gov/article/3260174',cutoff:'2027-01-20T19:00:00Z',details:'Experienced muralists. Proposals due at noon Mountain time.',marker:/Proposal Deadline:\s*January 20, 2027/i},
+ {id:'rise-2027',title:'RISE 2027 group exhibition',provider:'40 West Arts and The Blue Bench',city:'Lakewood',type:'Exhibition',amount:'Free entry · artists retain sales',url:'https://40westarts.org/special-calls-for-art/2026/call-for-artists-rise',cutoff:'2027-02-16T06:59:59Z',details:'General submissions. Featured artist applications close January 17.',marker:/February 15, 2027/i},
+ {id:'nine-dot-arts',title:'Artist roster',provider:'NINE dot ARTS',city:'Denver',type:'Artist roster',amount:'Project dependent',url:'https://ninedotarts.com/for-artists/',cutoff:'',details:'Submit available work for consideration through Artlogic Connect.',marker:/Artlogic/i}
 ]
 const edits={
+ 'CAFE-18604':{amount:'$75 entry fee',details:'Plein air painting and drawing competition. Artists cover travel expenses.'},
  'CAFE-18493':{type:'RFQ',amount:'$25,000 minimum per site',url:'https://denverpublicart.org/for-artists/open-call-for-muralists/'},
  'CAFE-18445':{type:'RFP',amount:'Up to $70,000'},
  'CAFE-18514':{url:'https://denverpublicart.org/for-artists/dpd6-station/'},
