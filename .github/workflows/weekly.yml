@@ -4,7 +4,7 @@ on:
     - cron: '17 16 * * 4'
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/weekly.yml']
+    paths: ['.github/workflows/weekly.yml', '*.js', 'boards.json']
 permissions:
   contents: write
 concurrency: statewide-search
