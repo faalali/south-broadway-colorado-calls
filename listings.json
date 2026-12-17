@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17T16:07:04.498Z",
+  "asOf": "2026-12-17T16:11:08.360Z",
   "stats": {
     "boards": 58,
     "notices": 95,
@@ -233,7 +233,7 @@
       "provider": "Parachute Renewal Partnership",
       "city": "Parachute",
       "type": "RFP",
-      "amount": "See town RFP",
+      "amount": "$10,000 anticipated",
       "url": "https://www.parachute.gov/article/3260174",
       "cutoff": "2027-01-20T19:00:00Z",
       "closeDate": "2027-01-20",
@@ -498,7 +498,7 @@
       "provider": "40 West Arts and The Blue Bench",
       "city": "Lakewood",
       "type": "Exhibition",
-      "amount": "Artists retain sales",
+      "amount": "Free entry · artists retain sales",
       "url": "https://40westarts.org/special-calls-for-art/2026/call-for-artists-rise",
       "cutoff": "2027-02-16T06:59:59Z",
       "closeDate": "2027-02-15",
@@ -535,11 +535,12 @@
       "provider": "Redstone Art Foundation",
       "city": "Redstone",
       "type": "competition",
-      "amount": "See listing",
+      "amount": "$75 entry fee",
       "url": "https://opportunities.wearecreativewest.org/opportunity/18604/CAFE",
       "cutoff": "2027-03-01T06:59:59.000Z",
       "closeDate": "2027-02-28",
-      "verifiedOn": "2026-12-17"
+      "verifiedOn": "2026-12-17",
+      "details": "Plein air painting and drawing competition. Artists cover travel expenses."
     },
     {
       "id": "cw27-ZAPP-15276",
@@ -729,7 +730,7 @@
       "provider": "NINE dot ARTS",
       "city": "Denver",
       "type": "Artist roster",
-      "amount": "Rolling intake",
+      "amount": "Project dependent",
       "url": "https://ninedotarts.com/for-artists/",
       "cutoff": "",
       "closeDate": "",
