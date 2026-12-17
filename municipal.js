@@ -39,6 +39,7 @@ function parse(host,s,now){
 }
 async function scan(now){
  const hosts=Object.keys(boards),ok=new Set(),failed=[],calls=[],end=Date.now()+105000
+ const retried=new Set()
  let notices=0
  await Promise.all(Array.from({length:7},async()=>{
  while(hosts.length){
@@ -50,7 +51,13 @@ async function scan(now){
  if(!r.ok)throw Error('HTTP '+r.status)
  const result=parse(host,await r.text(),now)
  ok.add(host);notices+=result.count;calls.push(...result.calls)
- }catch(e){failed.push(host);console.warn(host,e.message)}
+ }catch(e){
+   if(!retried.has(host)&&Date.now()<end-14000){
+    retried.add(host)
+    await new Promise(resolve=>setTimeout(resolve,2000))
+    hosts.push(host)
+   }else{failed.push(host);console.warn(host,e.message)}
+ }
  }
  }))
  return {calls,ok,stats:{boards:ok.size,notices,matched:calls.length,failed}}
