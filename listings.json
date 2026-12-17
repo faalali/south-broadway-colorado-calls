@@ -1,12 +1,10 @@
 {
-  "asOf": "2026-12-17T16:11:08.360Z",
+  "asOf": "2026-12-17T17:29:29.423Z",
   "stats": {
-    "boards": 58,
-    "notices": 95,
+    "boards": 59,
+    "notices": 94,
     "matched": 0,
-    "failed": [
-      "elbertcounty-co.gov"
-    ],
+    "failed": [],
     "creative": 57,
     "retained": 0
   },
