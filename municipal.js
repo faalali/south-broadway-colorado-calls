@@ -46,10 +46,15 @@ async function scan(now){
  const host=hosts.shift()
  try{
  if(Date.now()>end)throw Error('Time limit')
- const url=host.includes('.')?'https://www.'+host+'/bids.aspx':'https://www.bidnetdirect.com/colorado/'+host
+ // Elbert County publishes this alternate board at /340/Bid-Notices.
+ const backup=host==='elbertcounty-co.gov'&&retried.has(host)
+ const url=backup?'https://www.bidnetdirect.com/colorado/solicitations/open-bids?keywords=elbert+county&selectedContent=BUYER&target=g_139':host.includes('.')?'https://www.'+host+'/bids.aspx':'https://www.bidnetdirect.com/colorado/'+host
  const r=await fetch(url,{signal:AbortSignal.timeout(11500)})
  if(!r.ok)throw Error('HTTP '+r.status)
- const result=parse(host,await r.text(),now)
+ const html=await r.text()
+ if(backup&&!/keywords=elbert(?: |\+|%20)county/i.test(html))throw Error('County filter unavailable')
+ const result=parse(host,html,now)
+ if(backup)console.log('Elbert County purchasing portal',result.count)
  ok.add(host);notices+=result.count;calls.push(...result.calls)
  }catch(e){
    if(!retried.has(host)&&Date.now()<end-14000){
